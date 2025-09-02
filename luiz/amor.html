@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Eu te amo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #f0f0f0);
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            color: #b30059;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+        li {
+            margin: 12px 0;
+            opacity: 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 20px;
+            background: #b30059;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+            opacity: 0;
+        }
+        a:hover {
+            background: #800040;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Corações flutuantes */
+        .heart {
+            position: absolute;
+            color: #ff3366;
+            font-size: 24px;
+            animation: float linear infinite;
+            opacity: 0.8;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-800px) translateX(50px); opacity: 0; }
+        }
+
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Eu... 💖</h1>
+    <ul id="amor-lista">
+        <li>Eu te amo</li>
+        <li> I love you</li>
+        <li> Te amo</li>
+        <li> Je t’aime</li>
+        <li> 🇮🇹 Ti amo</li>
+        <li> Ich liebe dich</li>
+        <li> 愛してる </li>
+        <li> 我爱你 </li>
+        <li> Я тебя люблю </li>
+        <li> 사랑해 </li>
+    </ul>
+
+    <a href="index.html">⬅ Voltar</a>
+
+    <!-- Música de fundo -->
+    <audio autoplay loop>
+        <source src="musica.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <script>
+        // Animação das linhas de "Eu te amo"
+        const lista = document.querySelectorAll('#amor-lista li');
+        lista.forEach((li, index) => {
+            setTimeout(() => {
+                li.style.animation = 'fadeIn 1.5s forwards';
+            }, index * 500); // cada linha aparece a cada 0,5s
+        });
+
+        // Geração de corações flutuantes aleatórios
+        const colors = ['#ff3366','#ff6699','#ff99cc','#ff1a75','#ff4d94'];
+        function criarCoracao() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (12 + Math.random() * 28) + 'px';
+            heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+            heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+            heart.innerHTML = '❤️';
+            document.body.appendChild(heart);
+
+            // Remover o coração depois da animação
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Criar corações continuamente
+        setInterval(criarCoracao, 300);
+    </script>
+
+</body>
+</html>

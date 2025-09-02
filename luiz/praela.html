@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Você</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #f0f0f0);
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #b30059;
+        }
+        p {
+            font-size: 18px;
+            color: #333;
+        }
+        .galeria {
+            max-width: 1000px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .galeria img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .galeria img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+        .link-amor {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 20px;
+            background: #b30059;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .link-amor:hover {
+            background: #800040;
+        }
+    </style>
+</head>
+<body>
+    <h1>De mim pra Ela</h1>
+    <p>Para a pessoa que me faz querer ser melhor a cada dia.</p>
+    
+    <div class="galeria">
+        <a href="#img1"><img src="ns1.jpeg" alt="Imagem 1"></a>
+        <a href="#img2"><img src="ns2.jpeg" alt="Imagem 2"></a>
+        <a href="#img3"><img src="ns3.jpeg" alt="Imagem 3"></a>
+        <a href="#img4"><img src="ns4.jpeg" alt="Imagem 4"></a>
+    </div>
+
+    
+    <!-- Link para a nova página -->
+    <a class="link-amor" href="amor.html">Clique aqui 💖</a>
+
+</body>
+</html>
+
+
